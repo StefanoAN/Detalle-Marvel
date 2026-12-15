@@ -1,0 +1,6 @@
+'use strict';
+const eventTime = new Date('2026-12-16T16:10:00-05:00').getTime();
+function tick(){const left=Math.max(0,eventTime-Date.now());const s=Math.floor(left/1000);const values=[Math.floor(s/86400),Math.floor(s/3600)%24,Math.floor(s/60)%60,s%60];['days','hours','minutes','seconds'].forEach((id,i)=>document.getElementById(id).textContent=String(values[i]).padStart(2,'0'));if(!left)document.getElementById('count-label').textContent='HA LLEGADO EL DÍA DE LA MISIÓN';}
+tick();setInterval(tick,1000);
+const accept=document.getElementById('accept');accept.addEventListener('click',()=>{document.getElementById('response').hidden=false;accept.hidden=true;document.getElementById('share').focus();});
+document.getElementById('share').addEventListener('click',async()=>{const message='¡Acepto la misión! Nos vemos el miércoles 16 de diciembre en Cinemark Mega Plaza a las 4:10 p. m. ✦';const feedback=document.getElementById('feedback');try{if(navigator.share){await navigator.share({text:message});}else if(navigator.clipboard){await navigator.clipboard.writeText(message);feedback.textContent='Respuesta copiada. Envíala por tu chat favorito.';}else{feedback.textContent=message;}}catch(e){if(e.name!=='AbortError')feedback.textContent=message;}});
